@@ -12,6 +12,7 @@ import StoredStrandsVault from '@/components/StoredStrandsVault'
 import SwissFooter from '@/components/SwissFooter'
 import HelixCommandDock from '@/components/HelixCommandDock'
 import SequenceWorkbenchModal from '@/components/SequenceWorkbenchModal'
+import LegalModal from '@/components/LegalModal'
 import { getAllStrands, saveStrand, deleteStrand } from '@/lib/db'
 import { encodeFileInWorker, decodeSequenceInWorker } from '@/lib/workerClient'
 import {
@@ -34,6 +35,7 @@ export default function App() {
   const [unlockPassword, setUnlockPassword] = useState('')
   const [unlockError, setUnlockError] = useState('')
   const [workbenchOpen, setWorkbenchOpen] = useState(false)
+  const [legalOpen, setLegalOpen] = useState(false)
   const [workbenchTab, setWorkbenchTab] = useState('inspect')
   const [selectedStrand, setSelectedStrand] = useState(null)
   const [toast, setToast] = useState(null)
@@ -269,6 +271,7 @@ export default function App() {
         onMutationClick={handleOpenMutation}
         onVaultScroll={handleVaultScroll}
         onExportBatch={handleExportBatchFasta}
+        onOpenLegal={() => setLegalOpen(true)}
         strandCount={strands.length}
       />
 
@@ -293,6 +296,8 @@ export default function App() {
         onRestoreFile={handleRestoreFile}
         onUpdateStrand={handleUpdateStrand}
       />
+
+      <LegalModal isOpen={legalOpen} onClose={() => setLegalOpen(false)} />
 
       {unlockTarget && (
         <div

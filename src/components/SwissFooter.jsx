@@ -7,6 +7,7 @@ export default function SwissFooter({
   onMutationClick,
   onVaultScroll,
   onExportBatch,
+  onOpenLegal,
   strandCount,
 }) {
   const [archiveTag, setArchiveTag] = useState('HELIX-VAULT-ARCHIVE')
@@ -98,9 +99,23 @@ export default function SwissFooter({
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tabular text-xs text-[#FAFAFA]/60 uppercase">
-          <span>HELIX//VAULT // SWISS BIO-DATA ARCHIVE SYSTEM</span>
-          <span>SHA-256 VERIFIED // CLIENT-SIDE WEB WORKER + INDEXEDDB</span>
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tabular text-xs text-[#FAFAFA]/75 uppercase">
+          <span>
+            © 2026 HELIX//VAULT — CREATED BY{' '}
+            <strong className="text-[#D9381E]">AMBATIVJATHIN</strong>
+          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={onOpenLegal}
+              className="text-[#FAFAFA] underline hover:text-[#D9381E] font-bold uppercase cursor-pointer"
+            >
+              TERMS & CONDITIONS // LEGAL NOTICE
+            </button>
+            <span className="text-[#FAFAFA]/50">
+              SHA-256 VERIFIED // WEB WORKER + INDEXEDDB
+            </span>
+          </div>
         </div>
       </div>
     </footer>
